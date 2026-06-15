@@ -1,0 +1,52 @@
+/* ============================================
+   Stats Card Component (.stats-card)
+   ============================================
+   A card component for displaying statistical data
+   with a three-line layout: icon, value, and label.
+   Features a smooth float-up shadow animation on hover.
+   ============================================ */
+
+/* --- Base Card --- */
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 20px;
+  min-width: 160px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: default;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Hover: Float-up with enhanced shadow --- */
+.stats-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Icon Row (top) --- */
+.stats-card__icon {
+  font-size: 28px;
+  line-height: 1;
+  color: #4f8cff;
+}
+
+/* --- Value Row (middle) --- */
+.stats-card__value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a1a2e;
+}
+
+/* --- Label Row (bottom) --- */
+.stats-card__label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: #8892a4;
+}

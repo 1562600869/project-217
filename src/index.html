@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats Card 统计卡片组件 - 使用文档</title>
+  <link rel="stylesheet" href="stats-card.css">
+  <style>
+    /* ---- Documentation page styles (not part of the component) ---- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .doc-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    h1 code {
+      font-size: 28px;
+      background: #eef2ff;
+      color: #4f8cff;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #8892a4;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-top: 48px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eef2ff;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    code {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #eef2ff;
+      color: #4361ee;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 20px 24px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Demo showcase area */
+    .demo-area {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 40px 24px;
+      margin-bottom: 16px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .demo-hint {
+      text-align: center;
+      font-size: 13px;
+      color: #a0aec0;
+      margin-top: 12px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f7f9fc;
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    td code {
+      font-size: 12px;
+    }
+
+    .note {
+      background: #fffbeb;
+      border-left: 4px solid #f6ad55;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .note strong {
+      color: #c05621;
+    }
+
+    /* Structure diagram */
+    .structure-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      margin: 24px 0;
+    }
+
+    .structure-diagram .layer {
+      width: 320px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      border: 2px dashed;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .structure-diagram .layer-icon {
+      background: #eef2ff;
+      border-color: #4f8cff;
+      color: #4f8cff;
+    }
+
+    .structure-diagram .layer-value {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    .structure-diagram .layer-label {
+      background: #fefce8;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+
+    .structure-diagram .arrow {
+      font-size: 18px;
+      color: #a0aec0;
+      margin: -4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-container">
+
+    <!-- ==================== Title ==================== -->
+    <h1><code>.stats-card</code> 统计卡片组件</h1>
+    <p class="subtitle">一个用于展示关键数据统计的轻量卡片组件，结构清晰，交互优雅。</p>
+
+    <!-- ==================== Overview ==================== -->
+    <h2>概述</h2>
+    <p>
+      <code>.stats-card</code> 是一个纯 CSS 实现的统计卡片组件，采用经典的<strong>三行垂直布局</strong>——图标（Icon）、数值（Value）、标签（Label），
+      并内置了 <strong>hover 上浮阴影动画</strong>，为用户提供直观的视觉反馈。
+    </p>
+    <p>组件无需任何 JavaScript 依赖，引入一个 CSS 文件即可使用。</p>
+
+    <!-- ==================== Live Demo ==================== -->
+    <h2>在线演示</h2>
+    <div class="demo-area">
+      <div class="demo-row">
+        <div class="stats-card">
+          <span class="stats-card__icon">&#128100;</span>
+          <span class="stats-card__value">12,480</span>
+          <span class="stats-card__label">活跃用户</span>
+        </div>
+        <div class="stats-card">
+          <span class="stats-card__icon">&#128176;</span>
+          <span class="stats-card__value">¥86.5w</span>
+          <span class="stats-card__label">本月营收</span>
+        </div>
+        <div class="stats-card">
+          <span class="stats-card__icon">&#128230;</span>
+          <span class="stats-card__value">3,742</span>
+          <span class="stats-card__label">订单数量</span>
+        </div>
+        <div class="stats-card">
+          <span class="stats-card__icon">&#11088;</span>
+          <span class="stats-card__value">4.9</span>
+          <span class="stats-card__label">用户评分</span>
+        </div>
+      </div>
+      <p class="demo-hint">&#8593; 将鼠标悬停在卡片上，查看上浮动画效果</p>
+    </div>
+
+    <!-- ==================== Structure ==================== -->
+    <h2>三行结构</h2>
+    <p>
+      卡片内部采用 <code>flex-direction: column</code> 纵向排列，由上至下包含三个子元素，分别对应不同的信息层级：
+    </p>
+
+    <div class="structure-diagram">
+      <div class="layer layer-icon">第一行 &mdash; .stats-card__icon（图标）</div>
+      <div class="arrow">&darr;</div>
+      <div class="layer layer-value">第二行 &mdash; .stats-card__value（数值）</div>
+      <div class="arrow">&darr;</div>
+      <div class="layer layer-label">第三行 &mdash; .stats-card__label（标签）</div>
+    </div>
+
+    <h3>1. 图标行 <code>.stats-card__icon</code></h3>
+    <p>
+      位于卡片顶部，用于展示一个可视化的图标或 Emoji，帮助用户快速识别该统计项的含义。
+      默认字号 <code>28px</code>，颜色为主题蓝色 <code>#4f8cff</code>。
+    </p>
+
+    <h3>2. 数值行 <code>.stats-card__value</code></h3>
+    <p>
+      卡片的视觉核心，使用 <code>32px</code> 粗体字显示关键数据。颜色为深色 <code>#1a1a2e</code>，确保在白色背景上具有高对比度和可读性。
+    </p>
+
+    <h3>3. 标签行 <code>.stats-card__label</code></h3>
+    <p>
+      位于卡片底部，使用 <code>14px</code> 的浅灰色 <code>#8892a4</code> 文字，对数值进行补充说明，例如「活跃用户」「本月营收」等。
+    </p>
+
+    <!-- ==================== Hover Animation ==================== -->
+    <h2>Hover 上浮阴影动画</h2>
+    <p>
+      当用户将鼠标悬停在卡片上时，组件会触发一个平滑的上浮动画，提供直观的交互反馈：
+    </p>
+    <ul>
+      <li><strong>位移</strong>：卡片沿 Y 轴向上偏移 <code>6px</code>（<code>translateY(-6px)</code>），产生「浮起」的视觉效果。</li>
+      <li><strong>阴影</strong>：盒阴影从静态的 <code>0 2px 8px rgba(0,0,0,0.08)</code> 增强为 <code>0 12px 24px rgba(0,0,0,0.15)</code>，模拟卡片远离背景的光影变化。</li>
+      <li><strong>过渡</strong>：位移和阴影均使用 <code>0.3s ease</code> 缓动函数，确保动画流畅自然。</li>
+    </ul>
+
+    <div class="note">
+      <strong>提示：</strong>动画通过 CSS <code>transition</code> 实现，无需 JavaScript。当鼠标离开卡片时，卡片会自动回到初始位置，阴影同步还原。
+    </div>
+
+    <!-- ==================== Quick Start ==================== -->
+    <h2>快速开始</h2>
+
+    <h3>引入样式</h3>
+    <p>在 HTML 的 <code>&lt;head&gt;</code> 中引入组件 CSS 文件：</p>
+    <pre><code>&lt;link rel="stylesheet" href="stats-card.css"&gt;</code></pre>
+
+    <h3>基本用法</h3>
+    <p>使用以下 HTML 结构即可渲染一个统计卡片：</p>
+    <pre><code>&lt;div class="stats-card"&gt;
+  &lt;span class="stats-card__icon"&gt;📊&lt;/span&gt;
+  &lt;span class="stats-card__value"&gt;12,480&lt;/span&gt;
+  &lt;span class="stats-card__label"&gt;活跃用户&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+    <h3>多卡片并排</h3>
+    <p>使用 Flex 布局容器将多个卡片水平排列：</p>
+    <pre><code>&lt;div style="display: flex; gap: 20px; flex-wrap: wrap;"&gt;
+  &lt;div class="stats-card"&gt;
+    &lt;span class="stats-card__icon"&gt;👤&lt;/span&gt;
+    &lt;span class="stats-card__value"&gt;12,480&lt;/span&gt;
+    &lt;span class="stats-card__label"&gt;活跃用户&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="stats-card"&gt;
+    &lt;span class="stats-card__icon"&gt;💰&lt;/span&gt;
+    &lt;span class="stats-card__value"&gt;¥86.5w&lt;/span&gt;
+    &lt;span class="stats-card__label"&gt;本月营收&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="stats-card"&gt;
+    &lt;span class="stats-card__icon"&gt;📦&lt;/span&gt;
+    &lt;span class="stats-card__value"&gt;3,742&lt;/span&gt;
+    &lt;span class="stats-card__label"&gt;订单数量&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <!-- ==================== CSS API ==================== -->
+    <h2>CSS 类名参考</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>类名</th>
+          <th>说明</th>
+          <th>默认样式要点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.stats-card</code></td>
+          <td>卡片容器（必需）</td>
+          <td>纵向 Flex 布局，<code>12px</code> 圆角，白色背景，基础阴影</td>
+        </tr>
+        <tr>
+          <td><code>.stats-card__icon</code></td>
+          <td>图标行</td>
+          <td><code>28px</code>，蓝色 <code>#4f8cff</code></td>
+        </tr>
+        <tr>
+          <td><code>.stats-card__value</code></td>
+          <td>数值行</td>
+          <td><code>32px</code> 粗体，深色 <code>#1a1a2e</code></td>
+        </tr>
+        <tr>
+          <td><code>.stats-card__label</code></td>
+          <td>标签行</td>
+          <td><code>14px</code>，灰色 <code>#8892a4</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== CSS Variables ==================== -->
+    <h2>关键样式参数</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>静态值</th>
+          <th>Hover 值</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>transform</code></td>
+          <td>无</td>
+          <td><code>translateY(-6px)</code></td>
+          <td>上浮位移量</td>
+        </tr>
+        <tr>
+          <td><code>box-shadow</code></td>
+          <td><code>0 2px 8px rgba(0,0,0,0.08)</code></td>
+          <td><code>0 12px 24px rgba(0,0,0,0.15)</code></td>
+          <td>阴影扩展效果</td>
+        </tr>
+        <tr>
+          <td><code>transition</code></td>
+          <td colspan="2"><code>transform 0.3s ease, box-shadow 0.3s ease</code></td>
+          <td>动画缓动与时长</td>
+        </tr>
+        <tr>
+          <td><code>border-radius</code></td>
+          <td colspan="2"><code>12px</code></td>
+          <td>卡片圆角</td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td colspan="2"><code>8px</code></td>
+          <td>三行之间的间距</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== Customization ==================== -->
+    <h2>自定义扩展</h2>
+
+    <h3>修改图标颜色</h3>
+    <pre><code>.stats-card__icon {
+  color: #e74c3c; /* 改为红色 */
+}</code></pre>
+
+    <h3>调整上浮幅度</h3>
+    <pre><code>.stats-card:hover {
+  transform: translateY(-10px); /* 加大上浮距离 */
+}</code></pre>
+
+    <h3>修改卡片背景色</h3>
+    <pre><code>.stats-card {
+  background-color: #1a1a2e; /* 深色主题 */
+}
+
+.stats-card__value {
+  color: #ffffff; /* 配合深色背景调整文字颜色 */
+}
+
+.stats-card__label {
+  color: #a0aec0;
+}</code></pre>
+
+    <h3>修改卡片尺寸</h3>
+    <pre><code>.stats-card {
+  min-width: 200px;   /* 加宽 */
+  padding: 32px 28px; /* 增大内边距 */
+}</code></pre>
+
+    <!-- ==================== Browser Support ==================== -->
+    <h2>浏览器兼容性</h2>
+    <p>
+      组件仅使用了 <code>flexbox</code>、<code>transform</code>、<code>box-shadow</code> 和 <code>transition</code> 等标准 CSS 特性，
+      在所有现代浏览器中均可正常运行，包括 Chrome、Firefox、Safari、Edge 等。
+    </p>
+
+  </div>
+</body>
+</html>
