@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stats-card 统计卡片组件 · 使用文档</title>
+
+  <!-- 引入组件样式 -->
+  <link rel="stylesheet" href="stats-card.css">
+
+  <!-- 仅用于本文档页面的排版样式，与组件本身无关 -->
+  <style>
+    :root {
+      --doc-bg: #f3f4f6;
+      --doc-surface: #ffffff;
+      --doc-text: #1f2937;
+      --doc-muted: #6b7280;
+      --doc-border: #e5e7eb;
+      --doc-accent: #4f46e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    .doc {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .doc__header {
+      margin-bottom: 40px;
+    }
+
+    .doc__title {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .doc__title code {
+      font-size: 0.7em;
+      color: var(--doc-accent);
+      background: rgba(79, 70, 229, 0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: middle;
+    }
+
+    .doc__lead {
+      margin: 0;
+      color: var(--doc-muted);
+      font-size: 16px;
+    }
+
+    .doc section {
+      margin-top: 40px;
+    }
+
+    .doc h2 {
+      font-size: 20px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--doc-border);
+    }
+
+    .doc h3 {
+      font-size: 16px;
+      margin: 24px 0 8px;
+    }
+
+    /* 演示区：用真实组件渲染 */
+    .doc__demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 32px;
+      margin: 16px 0;
+      background: var(--doc-surface);
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+    }
+
+    /* 代码块 */
+    pre {
+      margin: 16px 0;
+      padding: 18px 20px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    pre code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    p code,
+    li code,
+    td code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* 结构说明列表 */
+    .doc__structure {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+
+    .doc__structure li {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--doc-border);
+    }
+
+    .doc__structure li:last-child { border-bottom: none; }
+
+    .doc__structure .row-no {
+      flex: 0 0 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: #fff;
+      background: var(--doc-accent);
+      border-radius: 50%;
+      font-size: 13px;
+    }
+
+    /* 类名参考表 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--doc-border);
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+    }
+
+    .doc__tip {
+      margin: 16px 0;
+      padding: 14px 16px;
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <main class="doc">
+
+    <header class="doc__header">
+      <h1 class="doc__title">统计卡片组件 <code>.stats-card</code></h1>
+      <p class="doc__lead">
+        用于展示单个关键指标的卡片。自上而下由<strong>图标、数值、标签</strong>三行构成，
+        鼠标悬停时卡片整体上浮并加深阴影。
+      </p>
+    </header>
+
+    <!-- 引入 -->
+    <section>
+      <h2>引入</h2>
+      <p>在页面 <code>&lt;head&gt;</code> 中引入组件样式表：</p>
+      <pre><code>&lt;link rel="stylesheet" href="stats-card.css"&gt;</code></pre>
+    </section>
+
+    <!-- 基本用法 -->
+    <section>
+      <h2>基本用法</h2>
+      <p>组件不依赖任何 JavaScript，按固定的三行顺序书写标签即可。把光标移到下面的卡片上可以看到上浮动效：</p>
+
+      <div class="doc__demo">
+        <div class="stats-card">
+          <div class="stats-card__icon">📊</div>
+          <div class="stats-card__value">1,280</div>
+          <div class="stats-card__label">总访问量</div>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-card__icon">👥</div>
+          <div class="stats-card__value">86</div>
+          <div class="stats-card__label">在线用户</div>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-card__icon">⭐</div>
+          <div class="stats-card__value">4.9</div>
+          <div class="stats-card__label">平均评分</div>
+        </div>
+      </div>
+
+      <pre><code>&lt;div class="stats-card"&gt;
+  &lt;div class="stats-card__icon"&gt;📊&lt;/div&gt;
+  &lt;div class="stats-card__value"&gt;1,280&lt;/div&gt;
+  &lt;div class="stats-card__label"&gt;总访问量&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <p>
+        <code>stats-card__icon</code> 中可以放入 emoji、图标字体（如 Font Awesome 的
+        <code>&lt;i&gt;</code>）或内联 <code>&lt;svg&gt;</code>；
+        <code>stats-card__value</code> 放主指标数值；<code>stats-card__label</code> 放文字说明。
+      </p>
+    </section>
+
+    <!-- 结构说明 -->
+    <section>
+      <h2>三行结构</h2>
+      <p>组件由一个容器 <code>.stats-card</code> 与三个子元素组成，渲染顺序即为视觉上的从上到下：</p>
+
+      <ol class="doc__structure">
+        <li>
+          <span class="row-no">1</span>
+          <div>
+            <strong><code>.stats-card__icon</code> — 图标行</strong><br>
+            顶部的圆形图标区，默认带有浅色圆形底色，用于直观地表达指标含义。
+          </div>
+        </li>
+        <li>
+          <span class="row-no">2</span>
+          <div>
+            <strong><code>.stats-card__value</code> — 数值行</strong><br>
+            卡片的视觉重心，字号最大、字重最粗，用于呈现核心指标数字。
+          </div>
+        </li>
+        <li>
+          <span class="row-no">3</span>
+          <div>
+            <strong><code>.stats-card__label</code> — 标签行</strong><br>
+            底部的说明文字，字号较小、颜色较浅，用来解释上方数值的含义。
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 类名参考 -->
+    <section>
+      <h2>类名参考</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>类名</th>
+            <th>作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.stats-card</code></td>
+            <td>卡片容器，负责整体布局、内边距、圆角、阴影以及 hover 动效。</td>
+          </tr>
+          <tr>
+            <td><code>.stats-card__icon</code></td>
+            <td>第一行图标区域。</td>
+          </tr>
+          <tr>
+            <td><code>.stats-card__value</code></td>
+            <td>第二行数值区域。</td>
+          </tr>
+          <tr>
+            <td><code>.stats-card__label</code></td>
+            <td>第三行标签区域。</td>
+          </tr>
+          <tr>
+            <td><code>.stats-card--success / --warning / --danger</code></td>
+            <td>修饰符，叠加在容器上以改变图标的强调配色。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Hover 动效 -->
+    <section>
+      <h2>Hover 上浮阴影动效</h2>
+      <p>
+        鼠标悬停时，卡片会向上平移并加深投影，营造“浮起”的反馈。该效果完全由 CSS
+        <code>transition</code> 实现，无需任何脚本：
+      </p>
+
+      <pre><code>.stats-card {
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-6px);             /* 向上浮起 6px */
+  box-shadow: 0 14px 28px rgba(17, 24, 39, 0.16); /* 阴影变大变深 */
+}</code></pre>
+
+      <p>关键点：</p>
+      <ul>
+        <li><code>transform: translateY(-6px)</code> 让卡片整体上移，产生悬浮感。</li>
+        <li>悬停时阴影的模糊半径与偏移同时增大，强化“离开页面平面”的层次感。</li>
+        <li><code>transition</code> 同时作用于 <code>transform</code> 与 <code>box-shadow</code>，因此进入和离开都有平滑过渡。</li>
+      </ul>
+
+      <div class="doc__tip">
+        提示：上移距离（<code>-6px</code>）与动画时长（<code>0.25s</code>）可按需调整，
+        以匹配项目整体的动效风格。
+      </div>
+    </section>
+
+    <!-- 强调色 -->
+    <section>
+      <h2>强调色修饰符</h2>
+      <p>
+        在容器上追加 <code>--success</code>、<code>--warning</code> 或 <code>--danger</code>
+        修饰符，可改变图标的配色，用于区分不同类型的指标：
+      </p>
+
+      <div class="doc__demo">
+        <div class="stats-card stats-card--success">
+          <div class="stats-card__icon">✅</div>
+          <div class="stats-card__value">98%</div>
+          <div class="stats-card__label">任务完成率</div>
+        </div>
+
+        <div class="stats-card stats-card--warning">
+          <div class="stats-card__icon">⏳</div>
+          <div class="stats-card__value">12</div>
+          <div class="stats-card__label">待处理工单</div>
+        </div>
+
+        <div class="stats-card stats-card--danger">
+          <div class="stats-card__icon">⚠️</div>
+          <div class="stats-card__value">3</div>
+          <div class="stats-card__label">异常告警</div>
+        </div>
+      </div>
+
+      <pre><code>&lt;div class="stats-card stats-card--success"&gt;
+  &lt;div class="stats-card__icon"&gt;✅&lt;/div&gt;
+  &lt;div class="stats-card__value"&gt;98%&lt;/div&gt;
+  &lt;div class="stats-card__label"&gt;任务完成率&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+  </main>
+</body>
+</html>

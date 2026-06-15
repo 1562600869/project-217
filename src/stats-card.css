@@ -1,0 +1,78 @@
+/* ==========================================================================
+   stats-card — 统计卡片组件
+   三行结构：图标（icon） / 数值（value） / 标签（label）
+   交互：hover 时整体上浮并加深阴影
+   ========================================================================== */
+
+.stats-card {
+  /* 三行垂直布局，内容水平居中 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+
+  box-sizing: border-box;
+  width: 220px;
+  padding: 28px 24px;
+
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+
+  /* 为“上浮 + 阴影”动画提供过渡 */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+/* hover：整体向上平移 6px，阴影变大变深，形成“浮起”的效果 */
+.stats-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(17, 24, 39, 0.16);
+}
+
+/* 第一行：图标。圆形底色 + 居中的字形/字符图标 */
+.stats-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.12);
+}
+
+/* 第二行：数值。视觉重心，字号最大、字重最粗 */
+.stats-card__value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111827;
+}
+
+/* 第三行：标签。对数值的文字说明 */
+.stats-card__label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #6b7280;
+}
+
+/* ---- 可选：强调色修饰符（只改变图标的配色）---- */
+.stats-card--success .stats-card__icon {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.12);
+}
+
+.stats-card--warning .stats-card__icon {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.stats-card--danger .stats-card__icon {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
